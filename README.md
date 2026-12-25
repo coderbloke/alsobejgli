@@ -23,8 +23,12 @@ bun run build
 npm start
 ```
 
-## Phase 1 Highlights
+## Phase 1 & Phase 2 Highlights
 
-- **Core Headless Engine**: Localization (`hu`/`en`) × Spice (`cute`/`sarcastic`/`savage`) × 4 Naming Styles, 4 live Meters + Grinch↔Saint Karma, Relaxed vs. slot-based Hard calendar, 4 Difficulty Presets + 6-axis Custom Difficulty, Neighborhood Secrets corkboard, Achievements, Parody Ads, and checksummed Export/Import save codes.
-- **Playable Vertical Slice (Hero 1 — First-Time "Christmas Manager")**: Playable end-to-end across Alsóbejgli, Felsőbejgli, and the Countryside with puzzles, item combining, hidden kindness rewards, *Reszkessetek, betörők!* TV ritual, and all 4 endings (Disaster / Survived / Heart-warming / Secret) across all 6 language×spice variants.
-- **Phone-First Phaser 3 UI & Audio**: Procedural Hungarian holiday backdrops, all 3 control modes (Smart Tap + long-press Look, Verb Bar, Verb Coin), hotspot highlighter, reduced-motion mode, Web Audio chiptune/jazzy carols + ambience + robotic TTS, and Canvas PNG shareable result cards.
+- **Core Headless Engine**: Localization (`hu`/`en`) × Spice (`cute`/`sarcastic`/`savage`) × 4 Naming Styles, 4 live Meters + Grinch↔Saint Karma, Relaxed vs. slot-based Hard calendar, 4 Difficulty Presets + 6-axis Custom Difficulty, 9-clue Neighborhood Secrets red-string corkboard, Achievements, Parody Ads, and checksummed Export/Import save codes.
+- **All 4 Starting Heroes Fully Playable (3 Spice × 2 Languages, 4 Endings Each)**:
+  1. **First-Time "Christmas Manager"** — Alsóbejgli ↔ Felsőbejgli ↔ Countryside feast & tree rescue.
+  2. **The Exhausted Parent** — Post Office ticket `#184`, hidden laundry stash, mall parking solidarity, and Jézuska bell stealth.
+  3. **The Single Person** — Golden Beigli Pub, corporate Secret Santa mug, Church Square kindness, and Aunt Magdi’s dinner interrogation.
+  4. **The Family Cat (Cirmi)** — Elevator ribbon, 40,000-LED fusebox foreshadowing, Whispering Nordmann Fir truce, and 03:14 AM ornament gravity test.
+- **Locked "Cozy Storybook Hungarian Winter" Art, Audio & UI**: Custom procedural backdrops for all 16 locations, animated walking hero sprites, 3 control modes (`smart_tap` + long-press Look, `verb_bar`, `verb_coin`), hotspot highlighter, reduced-motion mode, Web Audio chiptune/jazzy carols + ambience + robotic TTS, and Canvas PNG shareable result cards.

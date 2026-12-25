@@ -559,7 +559,7 @@ body.reduced-motion * {
 /* === CORKBOARD === */
 .corkboard-canvas {
   position: relative;
-  min-height: 300px;
+  min-height: 440px;
   background: radial-gradient(circle, #94673c, #6e4824);
   border: 6px solid #452912;
   border-radius: 12px;
@@ -578,13 +578,13 @@ body.reduced-motion * {
 .clue-note {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 195px;
+  width: 168px;
   background: #fff7dc;
   color: #24190d;
   border-radius: 4px;
-  padding: 8px;
+  padding: 7px;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-  font-size: 0.78em;
+  font-size: 0.74em;
 }
 
 .clue-note.undiscovered {

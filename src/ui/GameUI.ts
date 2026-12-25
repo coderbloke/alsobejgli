@@ -287,6 +287,7 @@ export class GameUI {
     const s = this.engine.getSettings();
     this.sound.setAmbience(loc.ambient);
     this.scene.syncState({
+      heroId: run.heroId,
       location: loc,
       hotspots: this.engine.getVisibleHotspots(),
       language: s.language,

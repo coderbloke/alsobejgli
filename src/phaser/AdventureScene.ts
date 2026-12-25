@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
 import type { HotspotDef, Language, LocationDefinition } from '../types/game';
 import { tb } from '../engine/i18n';
-import { drawLocationBackdrop } from './proceduralArt';
+import { drawHeroSprite, drawLocationBackdrop } from './proceduralArt';
 
 export interface SceneRenderState {
+  heroId: string;
   location: LocationDefinition;
   hotspots: HotspotDef[];
   language: Language;
@@ -29,12 +30,16 @@ export class AdventureScene extends Phaser.Scene {
   private backdropGfx!: Phaser.GameObjects.Graphics;
   private snowGfx!: Phaser.GameObjects.Graphics;
   private decorGfx!: Phaser.GameObjects.Graphics;
+  private heroGfx!: Phaser.GameObjects.Graphics;
   private hotspotLayer!: Phaser.GameObjects.Container;
   private snowflakes: Snowflake[] = [];
   private renderState: SceneRenderState | null = null;
   private callbacks: SceneCallbacks | null = null;
   private pulsePhase = 0;
   private pulseRings: Phaser.GameObjects.Graphics[] = [];
+  private heroX = 120;
+  private heroTargetX = 120;
+  private lastLocationId: string | null = null;
 
   constructor() {
     super({ key: 'AdventureScene' });
@@ -48,8 +53,9 @@ export class AdventureScene extends Phaser.Scene {
     this.input.mouse?.disableContextMenu();
     this.backdropGfx = this.add.graphics();
     this.decorGfx = this.add.graphics();
-    this.snowGfx = this.add.graphics();
     this.hotspotLayer = this.add.container(0, 0);
+    this.heroGfx = this.add.graphics();
+    this.snowGfx = this.add.graphics();
 
     this.initSnow();
 
@@ -65,23 +71,27 @@ export class AdventureScene extends Phaser.Scene {
     const w = this.scale.width || 640;
     const h = this.scale.height || 400;
     this.snowflakes = Array.from({ length: 34 }, (_, i) => ({
-      x: ((i * 89) % Math.max(100, w)),
-      y: ((i * 53) % Math.max(100, h)),
+      x: (i * 89) % Math.max(100, w),
+      y: (i * 53) % Math.max(100, h),
       speed: 18 + (i % 5) * 8,
       radius: 1.5 + (i % 3) * 0.9,
     }));
   }
 
   syncState(state: SceneRenderState): void {
+    const locationChanged = this.lastLocationId !== state.location.id;
+    this.lastLocationId = state.location.id;
     this.renderState = state;
+    if (locationChanged) {
+      const startX = (this.scale.width || 640) * 0.16;
+      this.heroX = startX;
+      this.heroTargetX = startX;
+    }
     if (this.scene.isActive()) {
       this.redraw();
     }
   }
 
-  /**
-   * Resolves a normalized canvas drop coordinate (0..1) to a matching hotspot id.
-   */
   findHotspotAtNormalized(nx: number, ny: number): HotspotDef | null {
     if (!this.renderState) return null;
     for (const hs of this.renderState.hotspots) {
@@ -104,7 +114,7 @@ export class AdventureScene extends Phaser.Scene {
 
     drawLocationBackdrop(this.backdropGfx, this.renderState.location, w, h);
 
-    // Dynamic story decorations (e.g., placed tree or plated beigli in village house)
+    // Dynamic story decorations
     this.decorGfx.clear();
     if (this.renderState.location.id === 'cs_village_house') {
       if (this.renderState.treePlaced) {
@@ -132,27 +142,30 @@ export class AdventureScene extends Phaser.Scene {
     for (const hs of this.renderState.hotspots) {
       const rx = hs.bounds.x * w;
       const ry = hs.bounds.y * h;
-      const rw = Math.max(64, hs.bounds.w * w);
-      const rh = Math.max(54, hs.bounds.h * h);
+      const rw = Math.max(68, hs.bounds.w * w);
+      const rh = Math.max(58, hs.bounds.h * h);
       const cx = rx + rw / 2;
       const cy = ry + rh / 2;
 
       const card = this.add.container(cx, cy);
 
       const bg = this.add.graphics();
-      bg.fillStyle(0x13241d, 0.68);
+      // Subtle storybook drop shadow
+      bg.fillStyle(0x09120e, 0.42);
+      bg.fillRoundedRect(-rw / 2 + 3, -rh / 2 + 4, rw, rh, 14);
+      bg.fillStyle(0x152820, 0.72);
       bg.fillRoundedRect(-rw / 2, -rh / 2, rw, rh, 14);
       bg.lineStyle(
         this.renderState.highlightHotspots ? 3 : 1.5,
         this.renderState.highlightHotspots ? 0xffd166 : 0xf4dca8,
-        this.renderState.highlightHotspots ? 0.98 : 0.45,
+        this.renderState.highlightHotspots ? 0.98 : 0.52,
       );
       bg.strokeRoundedRect(-rw / 2, -rh / 2, rw, rh, 14);
       card.add(bg);
 
       if (this.renderState.highlightHotspots) {
         const ring = this.add.graphics();
-        ring.lineStyle(2, 0xffd166, 0.75);
+        ring.lineStyle(2, 0xffd166, 0.78);
         ring.strokeRoundedRect(-rw / 2 - 4, -rh / 2 - 4, rw + 8, rh + 8, 16);
         card.add(ring);
         this.pulseRings.push(ring);
@@ -171,10 +184,10 @@ export class AdventureScene extends Phaser.Scene {
           fontSize: '12px',
           fontStyle: 'bold',
           color: '#fff6e5',
-          backgroundColor: 'rgba(14, 24, 20, 0.78)',
+          backgroundColor: 'rgba(14, 24, 20, 0.84)',
           padding: { x: 6, y: 2 },
           align: 'center',
-          wordWrap: { width: Math.max(96, rw + 16) },
+          wordWrap: { width: Math.max(96, rw + 18) },
         })
         .setOrigin(0.5);
       card.add(labelText);
@@ -194,6 +207,10 @@ export class AdventureScene extends Phaser.Scene {
 
       card.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
         longPressTriggered = false;
+        this.heroTargetX = Math.max(44, Math.min(w - 44, cx));
+        if (this.renderState?.reducedMotion) {
+          this.heroX = this.heroTargetX;
+        }
         if (pointer.rightButtonDown()) {
           longPressTriggered = true;
           this.callbacks?.onHotspotLongPress(hs);
@@ -222,6 +239,16 @@ export class AdventureScene extends Phaser.Scene {
 
       this.hotspotLayer.add(card);
     }
+
+    this.drawActiveHero();
+  }
+
+  private drawActiveHero(): void {
+    if (!this.renderState || !this.heroGfx) return;
+    const h = this.scale.height;
+    const bob = this.renderState.reducedMotion ? 0 : Math.sin(this.pulsePhase * 1.1) * 2.2;
+    this.heroGfx.setPosition(this.heroX, h * 0.91);
+    drawHeroSprite(this.heroGfx, this.renderState.heroId, bob);
   }
 
   update(_time: number, delta: number): void {
@@ -230,6 +257,14 @@ export class AdventureScene extends Phaser.Scene {
     const w = this.scale.width;
     const h = this.scale.height;
 
+    this.pulsePhase += dt * 4;
+
+    // Smooth hero walk toward tapped hotspot
+    if (!this.renderState.reducedMotion && Math.abs(this.heroTargetX - this.heroX) > 2) {
+      this.heroX += (this.heroTargetX - this.heroX) * Math.min(1, dt * 6);
+    }
+    this.drawActiveHero();
+
     this.snowGfx.clear();
 
     const isOutdoor =
@@ -237,10 +272,13 @@ export class AdventureScene extends Phaser.Scene {
       this.renderState.location.backdrop !== 'panel_elevator' &&
       this.renderState.location.backdrop !== 'panel_laundry' &&
       this.renderState.location.backdrop !== 'village_house' &&
+      this.renderState.location.backdrop !== 'post_office' &&
+      this.renderState.location.backdrop !== 'pub' &&
+      this.renderState.location.backdrop !== 'office' &&
       this.renderState.location.backdrop !== 'supermarket';
 
     if (isOutdoor) {
-      this.snowGfx.fillStyle(0xffffff, 0.72);
+      this.snowGfx.fillStyle(0xffffff, 0.75);
       for (const flake of this.snowflakes) {
         if (!this.renderState.reducedMotion) {
           flake.y += flake.speed * dt;
@@ -255,7 +293,6 @@ export class AdventureScene extends Phaser.Scene {
     }
 
     if (this.renderState.highlightHotspots && !this.renderState.reducedMotion) {
-      this.pulsePhase += dt * 4;
       const alpha = 0.45 + Math.sin(this.pulsePhase) * 0.45;
       for (const ring of this.pulseRings) {
         ring.setAlpha(alpha);

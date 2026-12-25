@@ -4,7 +4,7 @@ export const NEIGHBORHOOD_SECRETS: SecretClueDef[] = [
   {
     id: 'clue_beigli_tag',
     sourceHeroId: 'hero_01_christmas_manager',
-    targetHeroIds: ['hero_07_grandma', 'hero_14_grumpy_uncle'],
+    targetHeroIds: ['hero_03_single_person', 'hero_04_family_cat', 'hero_07_grandma', 'hero_14_grumpy_uncle'],
     title: { hu: 'A megátkozott bejgli útvonala', en: 'Trail of the Cursed Beigli' },
     summary: {
       hu: {
@@ -18,8 +18,8 @@ export const NEIGHBORHOOD_SECRETS: SecretClueDef[] = [
         savage: 'Six layers of crossed-out gift tags! This cursed pastry has bounced through more apartments than the landlord.',
       },
     },
-    boardPos: { x: 22, y: 28 },
-    connectedClueIds: ['clue_uncle_receipt', 'clue_tree_platform'],
+    boardPos: { x: 16, y: 24 },
+    connectedClueIds: ['clue_uncle_receipt', 'clue_tree_platform', 'clue_laundry_stash'],
   },
   {
     id: 'clue_tree_platform',
@@ -38,13 +38,13 @@ export const NEIGHBORHOOD_SECRETS: SecretClueDef[] = [
         savage: 'Caught red-handed! Felsőbejgli’s giant tree is standing on a secret 60 cm booster crate—pure evergreen doping!',
       },
     },
-    boardPos: { x: 64, y: 24 },
-    connectedClueIds: ['clue_beigli_tag', 'clue_fusebox_key'],
+    boardPos: { x: 50, y: 18 },
+    connectedClueIds: ['clue_beigli_tag', 'clue_fusebox_key', 'clue_sentient_pine'],
   },
   {
     id: 'clue_uncle_receipt',
     sourceHeroId: 'hero_01_christmas_manager',
-    targetHeroIds: ['hero_14_grumpy_uncle', 'hero_05_angel_intern'],
+    targetHeroIds: ['hero_02_exhausted_parent', 'hero_14_grumpy_uncle', 'hero_05_angel_intern'],
     title: { hu: 'Titokzatos fenyőfa-számla', en: 'Anonymous Tree Receipt' },
     summary: {
       hu: {
@@ -58,28 +58,128 @@ export const NEIGHBORHOOD_SECRETS: SecretClueDef[] = [
         savage: 'Grumpy Uncle Béla ("B.B.") quietly paid for half the building’s trees while pretending to hate Christmas.',
       },
     },
-    boardPos: { x: 42, y: 66 },
-    connectedClueIds: ['clue_beigli_tag', 'clue_fusebox_key'],
+    boardPos: { x: 26, y: 72 },
+    connectedClueIds: ['clue_beigli_tag', 'clue_pub_tab', 'clue_post_office_parcel'],
+  },
+  {
+    id: 'clue_laundry_stash',
+    sourceHeroId: 'hero_02_exhausted_parent',
+    targetHeroIds: ['hero_07_grandma', 'hero_08_teen'],
+    title: { hu: 'A mosókonyhai titkos készlet', en: 'The Laundry Room Secret Stash' },
+    summary: {
+      hu: {
+        cute: 'Irénke néni tartalék csomagolópapírt, szalagot és mézeskalácsot rejtett a polcra a megfáradt szülőknek!',
+        sarcastic: 'A mosókonyha felső polcán Irénke néni teljes vészhelyzeti Jézuska-készletet tart fenn — tényleg ő irányít mindent!',
+        savage: 'A nagymama titkos logisztikai bázisa a pincében: extra csomagolópapír, ragasztószalag és mentő-ajándékok!',
+      },
+      en: {
+        cute: 'Grandma Irénke tucked spare wrapping paper, ribbon, and cookies on the shelf for tired parents!',
+        sarcastic: 'Top shelf of the laundry room holds Grandma’s emergency Jézuska rescue kit — proving she secretly runs the whole block.',
+        savage: 'Grandma’s covert basement supply depot: backup gift wrap, tape, and emergency toys for desperate parents!',
+      },
+    },
+    boardPos: { x: 18, y: 48 },
+    connectedClueIds: ['clue_beigli_tag', 'clue_post_office_parcel'],
+  },
+  {
+    id: 'clue_post_office_parcel',
+    sourceHeroId: 'hero_02_exhausted_parent',
+    targetHeroIds: ['hero_05_angel_intern', 'hero_13_retail_worker'],
+    title: { hu: 'Mennyei Ajándéklogisztikai Csomag', en: 'Celestial Logistics Parcel' },
+    summary: {
+      hu: {
+        cute: 'A postán egy arany pecsétes csomag fekszik: „Feladó: Mennyei Ajándéklogisztikai Osztály — Gyakornok”.',
+        sarcastic: 'Arany tollpihékkel teli csomag a postán — úgy látszik, Jézuska angyal-gyakornoka már megérkezett Alsóbejglire!',
+        savage: 'Egy gyanúsan ragyogó csomag a posta pultján, „Mennyei Logisztika” pecséttel — még az angyalok is sorban állnak!',
+      },
+      en: {
+        cute: 'A gold-sealed parcel at the post office reads: "From: Celestial Gift Logistics Dept. — Intern."',
+        sarcastic: 'A glowing parcel with a stray feather sits behind the counter — Jézuska’s Angel Intern has landed in Alsóbejgli!',
+        savage: 'Even Heaven’s Gift Logistics Intern got trapped in the Hungarian post-office ticket queue!',
+      },
+    },
+    boardPos: { x: 46, y: 48 },
+    connectedClueIds: ['clue_laundry_stash', 'clue_uncle_receipt', 'clue_office_kpi'],
+  },
+  {
+    id: 'clue_pub_tab',
+    sourceHeroId: 'hero_03_single_person',
+    targetHeroIds: ['hero_14_grumpy_uncle', 'hero_10_broke_student'],
+    title: { hu: 'A kocsma titkos forrótea-kerete', en: 'The Pub’s Secret Hot-Tea Fund' },
+    summary: {
+      hu: {
+        cute: 'Béla bácsi minden decemberben előre kifizet húsz bögre meleg teát a diákoknak és szomszédoknak!',
+        sarcastic: 'A pultos elszólta magát: a mogorva Béla bácsi titokban fenntart egy „ingyen meleg ital” számlát a környéknek.',
+        savage: 'Még egy bizonyíték Béla bácsi ellen: a vén morgó minden télen kifizeti a kocsma forró tea keretét a környéknek!',
+      },
+      en: {
+        cute: 'Every December, Uncle Béla quietly pre-pays twenty mugs of hot tea for students and neighbors!',
+        sarcastic: 'The bartender slipped up: grumpy Uncle Béla secretly funds a free winter warm-drink tab for the neighborhood.',
+        savage: 'Another damning piece of kindness evidence: Uncle Béla secretly bankrolls hot tea for broke students all December!',
+      },
+    },
+    boardPos: { x: 54, y: 78 },
+    connectedClueIds: ['clue_uncle_receipt', 'clue_office_kpi'],
+  },
+  {
+    id: 'clue_office_kpi',
+    sourceHeroId: 'hero_03_single_person',
+    targetHeroIds: ['hero_09_workaholic_boss', 'hero_13_retail_worker'],
+    title: { hu: 'A főnök titkos köszönőlevele', en: 'The Boss’s Hidden Thank-You Draft' },
+    summary: {
+      hu: {
+        cute: 'A munkamániás főnök íróasztalán egy szívből jövő, kézzel írt köszönőlevél piszkozata lapul a csapatnak!',
+        sarcastic: 'KPI Károly füzetében a grafikonok mögött egy meglepően őszinte, kézzel írt karácsonyi köszönet bújik meg.',
+        savage: 'A táblázat-mániás főnök titokban kézzel írt köszönőlapokat rejteget a fiókjában — van még remény!',
+      },
+      en: {
+        cute: 'On the workaholic boss’s desk hides a heartfelt handwritten thank-you note for the team!',
+        sarcastic: 'Behind the Q4 synergy charts sits a surprisingly sincere handwritten holiday thank-you draft.',
+        savage: 'The corporate KPI robot secretly wrote genuine thank-you cards by hand — plot twist of December!',
+      },
+    },
+    boardPos: { x: 78, y: 42 },
+    connectedClueIds: ['clue_post_office_parcel', 'clue_pub_tab'],
   },
   {
     id: 'clue_fusebox_key',
-    sourceHeroId: 'hero_11_led_neighbor',
-    targetHeroIds: ['hero_01_christmas_manager', 'hero_05_angel_intern'],
+    sourceHeroId: 'hero_04_family_cat',
+    targetHeroIds: ['hero_11_led_neighbor', 'hero_01_christmas_manager', 'hero_05_angel_intern'],
     title: { hu: 'A lépcsőházi biztosítéktábla', en: 'The Staircase Fusebox' },
     summary: {
       hu: {
-        cute: 'Szilveszterkor az egész ház egyszerre süt és villogtat — érdemes tartalék gyertyát tartani!',
-        sarcastic: 'A panelház főbiztosítéka pont 40 000 LED-et bír. Szilveszter éjjel biztosan történik még valami.',
-        savage: 'A 1979-es biztosítéktábla már füstöl a 40 000 LED-től — szilveszterkor tutira elsötétül az egész lépcsőház.',
+        cute: 'László bácsi 40 000 LED-jétől zümmög a panelház főbiztosítéka — szilveszterre érdemes gyertyát készíteni!',
+        sarcastic: 'Cirmi kiszúrta: a panelház biztosítéktáblája pont 40 000 LED-nél kezd füstölni. Szilveszter éjjel még izgalmas lesz!',
+        savage: 'Az 1979-es biztosítéktábla zümmög a 40 000 LED alatt — szilveszterkor tutira elsötétül az egész lépcsőház!',
       },
       en: {
-        cute: 'When everyone bakes and lights up on NYE, spare candles come in handy!',
-        sarcastic: 'The panel block’s main breaker maxes out right around 40,000 LEDs. Foreshadowing for New Year’s Eve.',
-        savage: 'The 1979 fusebox is sweating bullets under 40,000 LEDs—NYE is guaranteed to blow the whole staircase dark.',
+        cute: 'Uncle László’s 40,000 LEDs make the block fusebox hum — spare candles for NYE will be handy!',
+        sarcastic: 'Cirmi noticed the panel block’s main breaker maxes out right at 40,000 LEDs. Foreshadowing for New Year’s Eve!',
+        savage: 'The 1979 fusebox is sweating sparks under 40,000 LEDs — NYE is 100% blowing the staircase lights out!',
       },
     },
-    boardPos: { x: 78, y: 68 },
-    connectedClueIds: ['clue_tree_platform', 'clue_uncle_receipt'],
+    boardPos: { x: 82, y: 74 },
+    connectedClueIds: ['clue_tree_platform', 'clue_sentient_pine'],
+  },
+  {
+    id: 'clue_sentient_pine',
+    sourceHeroId: 'hero_04_family_cat',
+    targetHeroIds: ['hero_06_sentient_tree', 'hero_04_family_cat'],
+    title: { hu: 'A suttogó nordmann fenyő', en: 'The Whispering Nordmann Fir' },
+    summary: {
+      hu: {
+        cute: 'A fenyőpiacon az egyik különleges nordmann fenyő halkan visszasuttogott Cirminek!',
+        sarcastic: 'Cirmi esküszik rá, hogy a piac legszebb nordmann fenyője megszólalt és diplomatikus tűzszünetet kért a díszekre.',
+        savage: 'Egy fenyőfa konkrétan tárgyalni kezdett a macskával a piacon — Alsóbejgli hivatalosan is varázslatos hely!',
+      },
+      en: {
+        cute: 'One special Nordmann fir at the tree market whispered warmly right back to Cirmi!',
+        sarcastic: 'Cirmi swears the finest Nordmann at the market spoke up and negotiated a bauble non-aggression pact.',
+        savage: 'A literal sentient spruce cut a peace treaty with the neighborhood cat — Alsóbejgli is peak weird.',
+      },
+    },
+    boardPos: { x: 80, y: 18 },
+    connectedClueIds: ['clue_tree_platform', 'clue_fusebox_key'],
   },
 ];
 

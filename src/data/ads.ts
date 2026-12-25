@@ -52,4 +52,38 @@ export const PARODY_ADS: ParodyAdDef[] = [
       },
     },
   },
+  {
+    id: 'ad_silent_saw',
+    station: { hu: 'Apuka Rádió 101.2', en: 'Dad Radio 101.2 FM' },
+    headline: { hu: 'Suttogó Fenyőfűrész Pro!', en: 'Whisper-Quiet Tree Saw Pro!' },
+    copy: {
+      hu: {
+        cute: 'Halkan és egyszerűen méretre igazítja a karácsonyfát, hogy a gyerekek nyugodtan aludhassanak!',
+        sarcastic: 'Hajnali kettőkor faragod a törzset az 1978-as talpba? A Suttogó Fűrész elnyomja a fűrészelést és a káromkodást is!',
+        savage: 'Elég a hajnali fűrész-pánikból! A Suttogó Fűrész Pro hangtalanul belefaragja a kétméteres lucot a háromcentis talpba!',
+      },
+      en: {
+        cute: 'Trims your Christmas tree quietly and effortlessly while the kids dream sweetly!',
+        sarcastic: 'Carving a spruce trunk at 2 AM to fit a tiny 1978 stand? Whisper-Saw mutes both sawdust and muttered sighs!',
+        savage: 'Stop waking the kids on Christmas Eve! Whisper-Saw Pro silently jams any giant trunk into a vintage iron stand!',
+      },
+    },
+  },
+  {
+    id: 'ad_relative_shield',
+    station: { hu: 'Szingli FM', en: 'Solo Holiday FM' },
+    headline: { hu: 'Rokon-Pajzs Kártyacsomag!', en: 'Relative-Shield Answer Deck!' },
+    copy: {
+      hu: {
+        cute: 'Vidám beszélgetésindító kártyák, hogy a családi ebéd mindenki számára örömteli legyen!',
+        sarcastic: '„Mikor házasodsz?” „Mikor jön a baba?” — húzz egy kártyát és tereld a szót azonnal a töltött káposztára!',
+        savage: 'Vége a karácsonyi magánéleti kihallgatásnak! Egyetlen kártyával átirányítod a nagynénit a halászlé-vitára!',
+      },
+      en: {
+        cute: 'Cheerful conversation cards that keep family holiday dinners warm and lively!',
+        sarcastic: '"When are you marrying?" Draw one card and smoothly pivot Aunt Magdi straight to stuffed-cabbage recipes!',
+        savage: 'End the holiday relationship tribunal! One card deflects every prying aunt straight into a soup debate!',
+      },
+    },
+  },
 ];

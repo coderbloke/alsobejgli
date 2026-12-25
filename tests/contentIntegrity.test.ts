@@ -3,7 +3,7 @@ import { ACHIEVEMENTS } from '../src/data/achievements';
 import { PARODY_ADS } from '../src/data/ads';
 import { HERO_ROSTER } from '../src/data/heroes';
 import { NEIGHBORHOOD_SECRETS } from '../src/data/secrets';
-import { HERO_01_STORY } from '../src/data/stories/hero01_christmas_manager';
+import { PLAYABLE_STORY_LIST } from '../src/data/stories';
 import { ALL_LOCATION_IDS, WORLD_LOCATIONS } from '../src/data/world';
 import {
   type ContentValidationIssue,
@@ -14,10 +14,13 @@ import { RANDOM_DISASTERS } from '../src/engine/gameEngine';
 import { FIXED_HOLIDAY_EVENTS } from '../src/engine/timeSystem';
 
 describe('content integrity & DESIGN.md compliance', () => {
-  it('defines all 14 heroes with 4 unlocked by default', () => {
+  it('defines all 14 heroes with the 4 starting heroes unlocked and playable in Phase 2', () => {
     expect(HERO_ROSTER).toHaveLength(14);
     const unlocked = HERO_ROSTER.filter((h) => h.unlockedByDefault);
     expect(unlocked).toHaveLength(4);
+    const playable = HERO_ROSTER.filter((h) => h.playableInCurrentBuild);
+    expect(playable).toHaveLength(4);
+    expect(PLAYABLE_STORY_LIST).toHaveLength(4);
   });
 
   it('covers Alsóbejgli, Felsőbejgli, Countryside, and all DESIGN.md locations', () => {
@@ -26,9 +29,12 @@ describe('content integrity & DESIGN.md compliance', () => {
     expect(ALL_LOCATION_IDS.length).toBeGreaterThanOrEqual(15);
   });
 
-  it('validates Hero 1 story across all 6 (2 languages × 3 spice) variants and content boundaries', () => {
-    const issues = validateHeroStory(HERO_01_STORY, new Set(ALL_LOCATION_IDS));
-    expect(issues).toEqual([]);
+  it('validates all 4 playable hero stories across all 6 (2 languages × 3 spice) variants and content boundaries', () => {
+    const validLocs = new Set(ALL_LOCATION_IDS);
+    for (const story of PLAYABLE_STORY_LIST) {
+      const issues = validateHeroStory(story, validLocs);
+      expect(issues, `Validation issues in ${story.heroId}`).toEqual([]);
+    }
   });
 
   it('validates every world subtitle, hero tagline, secret clue, achievement, ad, holiday event, and disaster', () => {

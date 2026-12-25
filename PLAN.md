@@ -41,7 +41,7 @@ src/
 
 ## Phased Roadmap
 
-### Phase 1: Foundation, Core Engine, Systems & Playable Vertical Slice *(Current)*
+### Phase 1: Foundation, Core Engine, Systems & Playable Vertical Slice *(Completed — `gemini-v1-phase1`)*
 - **Project Scaffold**: Vite + TypeScript + Phaser 3 + Vitest + Cloud Run-ready `server.js`, `.gitignore`, `.gcloudignore`.
 - **Core Headless Engine**:
   - Localization (`hu`/`en`) × Spice (`cute`/`sarcastic`/`savage`) × Naming style (`realistic_hu`/`pun`/`roles_only`/`en_adapted`).
@@ -61,13 +61,13 @@ src/
   - Unit & integration tests (Vitest) covering every engine module, save/load round-trips, difficulty scaling, playthroughs to all 4 endings, and automated content-integrity checks (6-variant completeness & content boundary guardrails).
   - Production TypeScript + Vite build check and live headless browser smoke test.
 
-### Phase 2: Visual Style Lock & Starting Heroes (Heroes 2–4)
-- Produce locked art style mockups (location scene, hero sprite, HUD with meters) and upgrade the procedural/asset art pipeline accordingly.
-- Author and test full stories (3 spice × 2 languages, 3–4 endings each) for the remaining 3 starting heroes:
-  - Hero 2: The Exhausted Parent
-  - Hero 3: The Single Person ("So, when are you getting married?")
-  - Hero 4: The Family Cat
-- Expand location hotspots, ambient soundscapes, and cross-hero corkboard clues among Heroes 1–4.
+### Phase 2: Visual Style Lock & Starting Heroes (Heroes 2–4) *(Completed — `gemini-v1-phase2`)*
+- Locked the **"Cozy Storybook Hungarian Winter"** visual style (`src/phaser/styleGuide.ts`) with bespoke procedural backdrops across all 16 locations (panel elevator, laundry room, 40,000-LED family houses, church Advent square, green/yellow Hungarian post office, Golden Beigli Pub, corporate office, mall atrium) and animated, walking storybook sprites for Heroes 1–4.
+- Authored and tested full stories (3 spice × 2 languages, 4 endings each, cross-hero clue shortcuts) for the remaining 3 starting heroes:
+  - **Hero 2**: The Exhausted Parent (`hero_02_exhausted_parent`)
+  - **Hero 3**: The Single Person (`hero_03_single_person`)
+  - **Hero 4**: The Family Cat (`hero_04_family_cat`)
+- Expanded the Neighborhood Secrets red-string corkboard to 9 interconnected clues, added Phase 2 achievements (`queue_survivor`, `marriage_dodger`, `gravity_scientist`) and additional parody holiday commercials.
 
 ### Phase 3: Unlockable Heroes (Heroes 5–14) & True Ending
 - Author and test Heroes 5–14 in all 3 spice levels × 2 languages (Angel Intern, Sentient Tree, Grandma, Teen, Workaholic Boss, Broke Student, LED-Fanatic Neighbor, Newly-weds, Retail Worker, Grumpy Uncle).
