@@ -1,0 +1,358 @@
+import type { LocationDefinition, LocationId } from '../types/game';
+
+export const WORLD_LOCATIONS: Record<LocationId, LocationDefinition> = {
+  ab_panel_staircase: {
+    id: 'ab_panel_staircase',
+    region: 'alsobejgli',
+    name: { hu: 'Alsóbejgli — Panel Lépcsőház', en: 'Alsóbejgli — Panel Staircase' },
+    subtitle: {
+      hu: {
+        cute: 'Otthonos fűszerillat és csengőszó a negyedikről.',
+        sarcastic: 'Linóleum, káposztaszag és a faliújságon passzív-agresszív közös képviselői kiírás.',
+        savage: 'Kádár-kori linóleum, háromszintes fokhagymaköd és egy lift, ami imádsággal megy.',
+      },
+      en: {
+        cute: 'Cozy spice scents and festive bells drifting from the fourth floor.',
+        sarcastic: 'Classic Hungarian panel-block hallway: linoleum, cabbage aroma, and a fierce noticeboard.',
+        savage: 'Post-socialist linoleum, triple-layered cabbage steam, and neighbors listening through paper walls.',
+      },
+    },
+    connectedTo: ['ab_panel_elevator', 'ab_panel_laundry', 'ab_tree_market', 'ab_family_houses', 'fb_tram_stop'],
+    mapPos: { x: 22, y: 52 },
+    palette: { skyTop: '#24352f', skyBottom: '#394f45', accent: '#e5a93c', ground: '#5c5349', building: '#8a7f70' },
+    ambient: 'panel_hum',
+    backdrop: 'panel_staircase',
+  },
+  ab_panel_elevator: {
+    id: 'ab_panel_elevator',
+    region: 'alsobejgli',
+    name: { hu: 'Panel Lift', en: 'Panel Elevator' },
+    subtitle: {
+      hu: {
+        cute: 'Pici, kedves lift, ahol mindig akad egy mosolygó szomszéd.',
+        sarcastic: 'Három ember vagy két ember és egy kétméteres lucfenyő fér bele.',
+        savage: 'Harmincéves bádogdoboz, ami olyan hangon indul, mintha az űrbe lőne ki.',
+      },
+      en: {
+        cute: 'A snug vintage elevator where neighbors always trade warm wishes.',
+        sarcastic: 'Fits three adults or two adults plus one aggressively sap-leaking spruce tree.',
+        savage: 'A rattling 1982 tin box that groans like a haunted submarine between floors.',
+      },
+    },
+    connectedTo: ['ab_panel_staircase', 'ab_panel_laundry'],
+    mapPos: { x: 14, y: 42 },
+    palette: { skyTop: '#2c2924', skyBottom: '#473e34', accent: '#f2b84b', ground: '#524940', building: '#746758' },
+    ambient: 'panel_hum',
+    backdrop: 'panel_elevator',
+  },
+  ab_panel_laundry: {
+    id: 'ab_panel_laundry',
+    region: 'alsobejgli',
+    name: { hu: 'Közös Mosókonyha', en: 'Shared Laundry Room' },
+    subtitle: {
+      hu: {
+        cute: 'Meleg, gőzölgő pincehelyiség friss öblítőillattal.',
+        sarcastic: 'Ahol a zoknik eltűnnek, és mindenki tudja, ki nem takarította ki a szűrőt.',
+        savage: 'A panel Bermuda-háromszöge: öblítőgőz, rejtélyes üres befőttesüvegek és régi szánkók.',
+      },
+      en: {
+        cute: 'Warm, steamy basement laundry smelling of clean winter linen.',
+        sarcastic: 'Where socks vanish and passive-aggressive notes guard the lint trap.',
+        savage: 'The Bermuda Triangle of Hungarian apartment blocks: stray socks, old sleds, and pickled mystery jars.',
+      },
+    },
+    connectedTo: ['ab_panel_staircase', 'ab_panel_elevator'],
+    mapPos: { x: 14, y: 63 },
+    palette: { skyTop: '#1f3033', skyBottom: '#334e54', accent: '#6ec4c7', ground: '#4a5557', building: '#6f7c80' },
+    ambient: 'panel_hum',
+    backdrop: 'panel_laundry',
+  },
+  ab_family_houses: {
+    id: 'ab_family_houses',
+    region: 'alsobejgli',
+    name: { hu: 'Alsóbejgli — Családi Házas Utca', en: 'Alsóbejgli — Family Houses' },
+    subtitle: {
+      hu: {
+        cute: 'Havas kiskertek és melegen pislákoló ablakok sora.',
+        sarcastic: 'Az utca, ahol a LED-fanatikus szomszéd fényei a Nemzetközi Űrállomásról is látszanak.',
+        savage: 'Kockaházak, hóember-hadsereg és egy szomszéd, aki saját erőművet kötött a fenyőfájára.',
+      },
+      en: {
+        cute: 'Snowy little yards and warmly glowing windows down a quiet lane.',
+        sarcastic: 'Cozy family houses, one of which has enough LED Christmas lights to blind low-orbit satellites.',
+        savage: 'Kádár-cube houses locked in a wattage arms race that flickers the entire district grid.',
+      },
+    },
+    connectedTo: ['ab_panel_staircase', 'ab_church', 'ab_pub'],
+    mapPos: { x: 32, y: 68 },
+    palette: { skyTop: '#16253b', skyBottom: '#2b4766', accent: '#ffd25a', ground: '#dce7f0', building: '#b56e57' },
+    ambient: 'snow_street',
+    backdrop: 'street_houses',
+  },
+  ab_church: {
+    id: 'ab_church',
+    region: 'alsobejgli',
+    name: { hu: 'Alsóbejgli — Templom tér', en: 'Alsóbejgli — Church Square' },
+    subtitle: {
+      hu: {
+        cute: 'Békés harangszó és adventi gyertyafény a hóesésben.',
+        sarcastic: 'Békés harangszó — és a kántor, aki titokban mindenki családi drámáját ismeri.',
+        savage: 'Tiszta békesség a harangok alatt, miközben odakint mindenki sietve gyónja meg a késői ajándékvásárlást.',
+      },
+      en: {
+        cute: 'Peaceful church bells and Advent candlelight in soft snowfall.',
+        sarcastic: 'Gentle bells, warm mulled tea, and the sweetest gossip network in town.',
+        savage: 'Serene winter bells right before everyone sprints back into the gift-shopping warzone.',
+      },
+    },
+    connectedTo: ['ab_family_houses', 'ab_post_office'],
+    mapPos: { x: 24, y: 78 },
+    palette: { skyTop: '#152038', skyBottom: '#2d3f63', accent: '#f5cc6c', ground: '#e4edf5', building: '#d9cbb8' },
+    ambient: 'church_bells',
+    backdrop: 'church',
+  },
+  ab_post_office: {
+    id: 'ab_post_office',
+    region: 'alsobejgli',
+    name: { hu: 'Posta', en: 'Post Office' },
+    subtitle: {
+      hu: {
+        cute: 'Képeslapok, csomagok és mosolygós postásnéni.',
+        sarcastic: 'Sorszám: 184. Most hívják: 012. A csomagod talán még idén ideér.',
+        savage: 'Húzz sorszámot, vegyél egy kaparós sorsjegyet, és készülj fel egy kisebb geológiai korszakra.',
+      },
+      en: {
+        cute: 'Holiday postcards, ribboned parcels, and friendly stamp counters.',
+        sarcastic: 'Your queue ticket is #184. Now serving: #012. Yes, Hungarian post offices also sell lottery tickets.',
+        savage: 'Take a ticket, buy a scratch-off card at the parcel counter, and age three years waiting for one stamp.',
+      },
+    },
+    connectedTo: ['ab_church', 'ab_tree_market'],
+    mapPos: { x: 38, y: 50 },
+    palette: { skyTop: '#1f362c', skyBottom: '#355c4b', accent: '#f0c430', ground: '#ced9d3', building: '#4e7a62' },
+    ambient: 'panel_hum',
+    backdrop: 'post_office',
+  },
+  ab_tree_market: {
+    id: 'ab_tree_market',
+    region: 'alsobejgli',
+    name: { hu: 'Alsóbejgli — Fenyőfa Piac', en: 'Alsóbejgli — Christmas Tree Market' },
+    subtitle: {
+      hu: {
+        cute: 'Friss nordmann és ezüstfenyők illata a téren!',
+        sarcastic: '„Ez teljesen egyenes, főnök!” — mondja az árus egy S-alakú lucfenyőről.',
+        savage: 'Fenyőfa-maffia, gyanúsan ferde törzsek, és a falu büszkesége: a Felsőbejglinél nagyobb főtéri fa.',
+      },
+      en: {
+        cute: 'Fresh pine scent and rows of snowy Nordmann firs!',
+        sarcastic: '"She is ruler-straight, boss!" claims the vendor pointing at a banana-shaped spruce.',
+        savage: 'Crooked pine hustlers, frozen toes, and Alsóbejgli’s sacred mission to beat Felsőbejgli’s town tree height.',
+      },
+    },
+    connectedTo: ['ab_panel_staircase', 'ab_post_office', 'ab_pub', 'fb_tram_stop'],
+    mapPos: { x: 35, y: 34 },
+    palette: { skyTop: '#132629', skyBottom: '#264b47', accent: '#ff944d', ground: '#d9e8e3', building: '#5a4332' },
+    ambient: 'market_bustle',
+    backdrop: 'tree_market',
+  },
+  ab_pub: {
+    id: 'ab_pub',
+    region: 'alsobejgli',
+    name: { hu: 'Arany Bejgli Kocsma', en: 'Golden Beigli Pub' },
+    subtitle: {
+      hu: {
+        cute: 'Meleg tea, forró puncs és barátságos beszélgetések.',
+        sarcastic: 'Forralt bor, csocsó és az egyetlen hely, ahol őszintén kibeszélheted a rokonokat.',
+        savage: 'Fűszeres forralt bor, házi pálinka-illat és a környék legjobb válságstábja.',
+      },
+      en: {
+        cute: 'Steaming spiced tea, cozy lanterns, and friendly neighborhood chatter.',
+        sarcastic: 'Mulled wine, foosball, and the safest place to vent about your relatives’ stuffed cabbage.',
+        savage: 'Cheap mulled wine, suspiciously strong fruit brandy, and Alsóbejgli’s unofficial crisis headquarters.',
+      },
+    },
+    connectedTo: ['ab_family_houses', 'ab_tree_market'],
+    mapPos: { x: 43, y: 66 },
+    palette: { skyTop: '#2b1b14', skyBottom: '#4f2f20', accent: '#ffae42', ground: '#634332', building: '#7d4d34' },
+    ambient: 'pub_chatter',
+    backdrop: 'pub',
+  },
+  fb_tram_stop: {
+    id: 'fb_tram_stop',
+    region: 'felsobejgli',
+    name: { hu: 'Villamosmegálló (Alsó ↔ Felső)', en: 'Tram Stop (Alsó ↔ Felső)' },
+    subtitle: {
+      hu: {
+        cute: 'Csilingelő sárga villamos köti össze a két városrészt!',
+        sarcastic: 'A sárga villamos átvisz a sznob Felsőbejglire — csak legyen jegyed, vagy jön a karszalagos ellenőr.',
+        savage: 'A nagy határátkelő a sznob Felsőbejgli felé: csilingel, ráz, és télen is fűti a szomszéd kabátját.',
+      },
+      en: {
+        cute: 'A cheerful yellow tram connects cozy Alsóbejgli and posh Felsőbejgli!',
+        sarcastic: 'Hungary’s iconic yellow tram bridges humble Alsóbejgli and posh Felsőbejgli—mind the ticket inspector.',
+        savage: 'The roaring yellow tram crossing the class divide into snooty Felsőbejgli—hold your bags and your dignity.',
+      },
+    },
+    connectedTo: ['ab_panel_staircase', 'ab_tree_market', 'fb_mall_parking', 'fb_christmas_market', 'cs_village_house'],
+    mapPos: { x: 54, y: 42 },
+    palette: { skyTop: '#1b263b', skyBottom: '#354969', accent: '#f7c931', ground: '#c7d3df', building: '#59697d' },
+    ambient: 'tram_clatter',
+    backdrop: 'tram',
+  },
+  fb_mall_parking: {
+    id: 'fb_mall_parking',
+    region: 'felsobejgli',
+    name: { hu: 'Felsőbejgli — Pláza és Parkoló', en: 'Felsőbejgli — Mall & Parking Lot' },
+    subtitle: {
+      hu: {
+        cute: 'Csillogó kirakatok és vidám ünnepi fények.',
+        sarcastic: 'Üvegpalota, aranyárú parkoló és kétségbeesett apukák december 23-án.',
+        savage: 'Konzum-gladiátoraréna: végtelen sorok, dübörgő pop-karácsony és parkolóhelyért vívott párbajok.',
+      },
+      en: {
+        cute: 'Sparkling shop windows and cheerful holiday displays.',
+        sarcastic: 'Posh glass mall where last-minute shoppers wander in dazed circles.',
+        savage: 'Consumerist Thunderdome: overpriced parking, panicked shoppers, and relentless mall pop carols.',
+      },
+    },
+    connectedTo: ['fb_tram_stop', 'fb_supermarket', 'fb_office'],
+    mapPos: { x: 68, y: 26 },
+    palette: { skyTop: '#1d1c38', skyBottom: '#3c3966', accent: '#ff70a6', ground: '#bcc3d4', building: '#7f89ab' },
+    ambient: 'mall_muzak',
+    backdrop: 'mall',
+  },
+  fb_supermarket: {
+    id: 'fb_supermarket',
+    region: 'felsobejgli',
+    name: { hu: 'Felsőbejgli — Hipermarket', en: 'Felsőbejgli — Supermarket' },
+    subtitle: {
+      hu: {
+        cute: 'Minden hozzávaló megvan a halászléhez és a bejglihez!',
+        sarcastic: 'Az utolsó pontyért és az utolsó csomag mákért itt folyik a csendes csata.',
+        savage: 'Üres élesztőpolc, bevásárlókocsi-derbi és tizennégy kasszából kettő nyitva.',
+      },
+      en: {
+        cute: 'Every ingredient for fish soup and poppy-seed beigli in one bright aisle!',
+        sarcastic: 'The frontline for the last carp fillet, poppy seeds, and decent szaloncukor.',
+        savage: 'Cart demolition derby: zero yeast left, two registers open out of sixteen, pure seasonal chaos.',
+      },
+    },
+    connectedTo: ['fb_mall_parking', 'fb_christmas_market'],
+    mapPos: { x: 78, y: 40 },
+    palette: { skyTop: '#1c2f3b', skyBottom: '#35586b', accent: '#52d195', ground: '#cfdce3', building: '#7b98a8' },
+    ambient: 'mall_muzak',
+    backdrop: 'supermarket',
+  },
+  fb_office: {
+    id: 'fb_office',
+    region: 'felsobejgli',
+    name: { hu: 'Felsőbejgli — Irodaház', en: 'Felsőbejgli — Office Tower' },
+    subtitle: {
+      hu: {
+        cute: 'Csapatépítő karácsonyi buli és titkos Mikulás-húzás!',
+        sarcastic: '„Családias hangulatú” céges karácsony: két szelet pogácsa és kötelező PowerPoint.',
+        savage: 'Open-office karácsony: langyos pogácsa, „húzzunk egymásnak 3000 forintért bögrét” és HR-mosoly.',
+      },
+      en: {
+        cute: 'Festive office party and Secret Santa gift exchange!',
+        sarcastic: 'Mandatory "family vibe" corporate party with dry scones and an upbeat slide deck.',
+        savage: 'Corporate holiday purgatory: lukewarm pastries, a 10-euro Secret Santa mug trap, and forced cheer.',
+      },
+    },
+    connectedTo: ['fb_mall_parking', 'fb_bank'],
+    mapPos: { x: 82, y: 20 },
+    palette: { skyTop: '#162030', skyBottom: '#2b3d59', accent: '#62b6ff', ground: '#9fb1c7', building: '#506785' },
+    ambient: 'panel_hum',
+    backdrop: 'office',
+  },
+  fb_christmas_market: {
+    id: 'fb_christmas_market',
+    region: 'felsobejgli',
+    name: { hu: 'Felsőbejgli — Nagy Karácsonyi Vásár', en: 'Felsőbejgli — Grand Christmas Market' },
+    subtitle: {
+      hu: {
+        cute: 'Kürtőskalács, fahéjillat és óriási csillogó karácsonyfa!',
+        sarcastic: 'Kézműves kürtőskalács egy kisebb lakáshitel áráért, és a hírhedt rivális óriásfenyő.',
+        savage: 'Háromezer forintos lángos, aranyáron mért forralt bor és Felsőbejgli gyanúsan megemelt talapzatú óriásfája.',
+      },
+      en: {
+        cute: 'Chimney cake, cinnamon scent, and a towering glittering Christmas tree!',
+        sarcastic: 'Artisanal chimney cake priced like a mortgage, right under Felsőbejgli’s smug giant tree.',
+        savage: 'Tourist-priced flatbread, gilded mulled wine, and Felsőbejgli’s suspiciously platform-boosted rival tree.',
+      },
+    },
+    connectedTo: ['fb_tram_stop', 'fb_supermarket', 'fb_bank'],
+    mapPos: { x: 67, y: 52 },
+    palette: { skyTop: '#1d1836', skyBottom: '#3e2959', accent: '#ffb703', ground: '#d9d4e3', building: '#7d4f6e' },
+    ambient: 'market_bustle',
+    backdrop: 'big_market',
+  },
+  fb_bank: {
+    id: 'fb_bank',
+    region: 'felsobejgli',
+    name: { hu: 'Felsőbejgli — Bank', en: 'Felsőbejgli — Bank' },
+    subtitle: {
+      hu: {
+        cute: 'Gyors ügyintézés, hogy nyugodtan menjen az ünnepi bevásárlás.',
+        sarcastic: 'Ahol a számlád halkan sírva könyörög, hogy ne vegyél még egy díszpárnát.',
+        savage: 'Márvány előcsarnok, hideg pillantások és a karácsonyi költségvetésed gyászszertartása.',
+      },
+      en: {
+        cute: 'Quick holiday banking so your gift budget stays neat.',
+        sarcastic: 'Where your bank balance softly begs you to skip the artisanal scented candles.',
+        savage: 'Marble halls echoing with the quiet weeping of December checking accounts.',
+      },
+    },
+    connectedTo: ['fb_office', 'fb_christmas_market'],
+    mapPos: { x: 84, y: 56 },
+    palette: { skyTop: '#192624', skyBottom: '#2e4742', accent: '#c9a64b', ground: '#c7d1ce', building: '#6f807c' },
+    ambient: 'panel_hum',
+    backdrop: 'bank',
+  },
+  cs_village_house: {
+    id: 'cs_village_house',
+    region: 'countryside',
+    name: { hu: 'Vidék — Nagyszülők Háza', en: 'Countryside — Grandparents’ House' },
+    subtitle: {
+      hu: {
+        cute: 'Ropogó tűz, friss töltött káposzta és végtelen szeretet.',
+        sarcastic: 'Ahol „nem vagy éhes” nem értelmezhető fogalom, és a tévében már megy a Reszkessetek, betörők!.',
+        savage: 'Kényszeretetés három fogásban, off-screen disznótoros kolbászillat és Kevin századik győzelme a tévében.',
+      },
+      en: {
+        cute: 'Crackling stove, simmering stuffed cabbage, and boundless warmth.',
+        sarcastic: 'Where "I am full" is legally invalid, and Home Alone (Reszkessetek, betörők!) is permanently on TV.',
+        savage: 'Three-course tactical overfeeding, off-screen sausage-making aroma, and Kevin beating burglars on loop.',
+      },
+    },
+    connectedTo: ['fb_tram_stop', 'cs_village_street'],
+    mapPos: { x: 54, y: 80 },
+    palette: { skyTop: '#1f2338', skyBottom: '#3c3b5c', accent: '#ff9f43', ground: '#e5ebf2', building: '#c29979' },
+    ambient: 'village_hearth',
+    backdrop: 'village_house',
+  },
+  cs_village_street: {
+    id: 'cs_village_street',
+    region: 'countryside',
+    name: { hu: 'Vidék — Falusi Főutca (Szilveszter)', en: 'Countryside — Village Street (NYE)' },
+    subtitle: {
+      hu: {
+        cute: 'Csillagos téli égbolt, csillagszórók és vidám éjféli koccintás.',
+        sarcastic: 'Szilveszteri főutca: papírtrombita, félrecsúszott rakéták és a szomszéd kutyáját nyugtató összefogás.',
+        savage: 'Éjféli falusi csillagszóró-parádé, trombitakoncert és az a pillanat, amikor mindenki egyszerre hallgat el a Himnuszra.',
+      },
+      en: {
+        cute: 'Starry winter sky, sparklers, and joyful midnight toasts.',
+        sarcastic: 'New Year’s Eve village street: paper horns, sparklers, and neighbors cheering under crisp snow.',
+        savage: 'Midnight sparkler chaos, off-key paper trumpets, and everyone suddenly freezing respectfully for the national anthem.',
+      },
+    },
+    connectedTo: ['cs_village_house'],
+    mapPos: { x: 70, y: 84 },
+    palette: { skyTop: '#0d142b', skyBottom: '#1f2d59', accent: '#ffe066', ground: '#dce6f5', building: '#9e7d69' },
+    ambient: 'snow_street',
+    backdrop: 'village_street',
+  },
+};
+
+export const ALL_LOCATION_IDS = Object.keys(WORLD_LOCATIONS) as LocationId[];

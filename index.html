@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#14241e" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>"
+    />
+    <title>Mindenki Karácsonya — Everybody's Christmas</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-shell">
+        <header id="hud-top" class="hidden" aria-label="Status HUD"></header>
+        <main id="stage-wrapper">
+          <div id="phaser-root"></div>
+          <div id="scene-overlay" aria-live="polite"></div>
+          <div id="verb-coin" class="hidden" role="menu"></div>
+        </main>
+        <section id="verb-bar" class="hidden" aria-label="Action verbs"></section>
+        <footer id="inventory-bar" class="hidden" aria-label="Inventory"></footer>
+      </div>
+      <div id="dialogue-layer" class="hidden" role="dialog" aria-modal="false"></div>
+      <div id="modal-layer" class="hidden" role="dialog" aria-modal="true"></div>
+      <div id="toast-layer" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
