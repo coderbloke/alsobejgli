@@ -69,11 +69,10 @@ src/
   - **Hero 4**: The Family Cat (`hero_04_family_cat`)
 - Expanded the Neighborhood Secrets red-string corkboard to 9 interconnected clues, added Phase 2 achievements (`queue_survivor`, `marriage_dodger`, `gravity_scientist`) and additional parody holiday commercials.
 
-### Phase 3: Unlockable Heroes (Heroes 5–14) & True Ending
-- Author and test Heroes 5–14 in all 3 spice levels × 2 languages (Angel Intern, Sentient Tree, Grandma, Teen, Workaholic Boss, Broke Student, LED-Fanatic Neighbor, Newly-weds, Retail Worker, Grumpy Uncle).
-- Complete the full 14-hero Neighborhood Secrets red-string clue graph (cross-hero dialogue unlocks, shortcuts, hidden scenes).
-- Implement the **True Ending** (NYE power outage in the panel block staircase, uncle's secret good deeds, cursed beigli eaten with love, angel intern's unexpectedly warm audit report).
-- Complete full catalog of parody ads, holiday calendar vignettes, and achievements.
+### Phase 3: Unlockable Heroes (Heroes 5–14) & True Ending *(Completed — `gemini-v1-phase3`)*
+- Authored and tested all 10 unlockable heroes (Heroes 5–14) across all 3 spice levels × 2 languages with 4 endings each: Angel Intern, Sentient Tree, Grandma, Teen, Workaholic Boss, Broke Student, LED-Fanatic Neighbor, Newly-Weds, Retail Worker, and Grumpy Uncle.
+- Completed the full 14-hero, 19-clue Neighborhood Secrets red-string corkboard web, custom storybook hero sprites for every hero (including angel wings/halo and potted sentient pine), and campaign completion achievements.
+- Implemented the fully playable **True Ending** (`true_ending_nye_blackout`: NYE power outage in the panel block staircase trapping all 14 heroes, Uncle Béla's secret good deeds revealed, cursed beigli eaten with love, and the Angel Intern's warm audit report at midnight).
 
 ### Phase 4: Starter Tier Project & Optional Cloud Save (Firebase Auth + Firestore)
 - Create the Google Cloud Starter Tier project (after explicit Terms of Service acceptance).

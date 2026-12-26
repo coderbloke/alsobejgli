@@ -152,7 +152,9 @@ export class GameEngine {
     const meta = this.ctx.heroes[heroId];
     const story = this.ctx.stories[heroId];
     if (!meta || !story) return { ok: false };
-    if (!this.save.meta.unlockedHeroIds.includes(heroId)) return { ok: false };
+    const isTrueEnding = heroId === 'true_ending_nye_blackout';
+    if (!isTrueEnding && !this.save.meta.unlockedHeroIds.includes(heroId)) return { ok: false };
+    if (isTrueEnding && !this.save.meta.trueEndingUnlocked) return { ok: false };
 
     this.save.activeRun = {
       heroId,
@@ -741,12 +743,17 @@ export class GameEngine {
       }
     }
 
-    const allHeroIds = Object.keys(this.ctx.heroes);
-    const completedHeroes = Object.keys(this.save.meta.completedEndings).filter(
+    const coreHeroIds = Object.keys(this.ctx.heroes).filter(
+      (id) => id !== 'true_ending_nye_blackout',
+    );
+    const completedCoreHeroes = coreHeroIds.filter(
       (id) => (this.save.meta.completedEndings[id]?.length ?? 0) > 0,
     );
-    if (allHeroIds.length >= 14 && completedHeroes.length >= 14) {
-      this.save.meta.trueEndingUnlocked = true;
+    if (coreHeroIds.length >= 14 && completedCoreHeroes.length >= 14) {
+      if (!this.save.meta.trueEndingUnlocked) {
+        this.save.meta.trueEndingUnlocked = true;
+        this.unlockAchievement('all_fourteen_heroes', entries);
+      }
     }
   }
 }

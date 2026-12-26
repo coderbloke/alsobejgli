@@ -122,7 +122,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 5,
     portrait: '👼',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'Gábor gyakornok', en: 'Intern Gabriel' },
       pun: { hu: 'Szárnyas Béla', en: 'Wingman Bill' },
@@ -151,7 +151,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 6,
     portrait: '🎄',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'Nordmann Feri', en: 'Nordmann Feri' },
       pun: { hu: 'Fenyő Frici', en: 'Spruce Willis' },
@@ -180,7 +180,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 7,
     portrait: '👵',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'Irénke néni', en: 'Aunt Irénke' },
       pun: { hu: 'Káposzta Keresztanya', en: 'Cabbage Godfather' },
@@ -209,7 +209,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 8,
     portrait: '🎧',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'Lili', en: 'Lili' },
       pun: { hu: 'Cringe Lilla', en: 'Eye-Roll Lily' },
@@ -238,7 +238,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 9,
     portrait: '💼',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'Dr. Fekete Zoltán', en: 'Dr. Zoltán Fekete' },
       pun: { hu: 'KPI Károly', en: 'Synergy Chad' },
@@ -267,7 +267,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 10,
     portrait: '🍜',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'Bence', en: 'Bence' },
       pun: { hu: 'Tízezres Tomi', en: 'Thirty-Euro Theo' },
@@ -296,7 +296,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 11,
     portrait: '💡',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'László bácsi', en: 'Uncle László' },
       pun: { hu: 'Wattos Vili', en: 'Megawatt Mike' },
@@ -325,7 +325,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 12,
     portrait: '💍',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'Anna és Máté', en: 'Anna & Máté' },
       pun: { hu: 'Kétfelé Kati & Marci', en: 'Split-Shift Sam & Sue' },
@@ -354,7 +354,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 13,
     portrait: '🛍️',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'Nóri', en: 'Nóri' },
       pun: { hu: 'Pittyegős Petra', en: 'Barcode Bea' },
@@ -383,7 +383,7 @@ export const HERO_ROSTER: HeroMetadata[] = [
     number: 14,
     portrait: '🧣',
     unlockedByDefault: false,
-    playableInCurrentBuild: false,
+    playableInCurrentBuild: true,
     names: {
       realistic_hu: { hu: 'Béla bácsi', en: 'Uncle Béla' },
       pun: { hu: 'Morcos Misi', en: 'Grumble Gus' },
@@ -409,9 +409,12 @@ export const HERO_ROSTER: HeroMetadata[] = [
   },
 ];
 
-export const HERO_MAP: Record<string, HeroMetadata> = Object.fromEntries(
-  HERO_ROSTER.map((h) => [h.id, h]),
-);
+import { TRUE_ENDING_META } from './stories/true_ending_nye_blackout';
+
+export const HERO_MAP: Record<string, HeroMetadata> = {
+  ...Object.fromEntries(HERO_ROSTER.map((h) => [h.id, h])),
+  [TRUE_ENDING_META.id]: TRUE_ENDING_META,
+};
 
 export const DEFAULT_UNLOCKED_HERO_IDS = HERO_ROSTER.filter((h) => h.unlockedByDefault).map(
   (h) => h.id,

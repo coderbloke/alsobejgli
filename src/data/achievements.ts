@@ -139,6 +139,40 @@ export const ACHIEVEMENTS: AchievementDef[] = [
       },
     },
   },
+  {
+    id: 'all_fourteen_heroes',
+    icon: '🌟',
+    title: { hu: 'Alsóbejgli Összes Hőse (14/14)', en: 'All 14 Heroes of Alsóbejgli' },
+    description: {
+      hu: {
+        cute: 'Mind a 14 hős történetét befejezted — megnyílt az Igazi Szilveszteri Befejezés!',
+        sarcastic: 'Mind a 14 hőst végigvitted! Készen állsz a nagy szilveszteri áramszünetre?',
+        savage: '14/14 hős kipipálva — most jön a Nagy Szilveszteri Lépcsőházi Finálé!',
+      },
+      en: {
+        cute: 'Completed all 14 heroes’ stories — the New Year’s Eve True Ending is unlocked!',
+        sarcastic: 'Finished all 14 interlocking tales! Ready for the NYE staircase blackout?',
+        savage: '14/14 cleared — unleash the New Year’s Eve True Ending!',
+      },
+    },
+  },
+  {
+    id: 'true_ending_complete',
+    icon: '🎆',
+    title: { hu: 'Boldog Új Évet, Mindenki Karácsonya!', en: 'Happy New Year, Everybody’s Christmas!' },
+    description: {
+      hu: {
+        cute: 'Megélted az Igazi Befejezést: Béla bácsi, a Bejgli és az Angyal jelentése összeért éjfélkor!',
+        sarcastic: 'Teljesítetted az Igazi Befejezést: a megátkozott bejgli végre szeretettel elfogyott!',
+        savage: '100%-os kampány-győzelem: megőrizted a humorod és a szíved november 15-től január 1-ig!',
+      },
+      en: {
+        cute: 'Experienced the True Ending: Uncle Béla, the Cursed Beigli, and the Angel’s audit united at midnight!',
+        sarcastic: 'Cleared the True Ending: the cursed beigli finally came home and was eaten with love!',
+        savage: '100% Campaign Victory: survived Nov 15 through Jan 1 with both your snark and your heart intact!',
+      },
+    },
+  },
 ];
 
 export const ACHIEVEMENT_MAP: Record<string, AchievementDef> = Object.fromEntries(

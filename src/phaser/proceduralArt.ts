@@ -406,8 +406,35 @@ export function drawHeroSprite(
     return;
   }
 
+  if (pal.isTree) {
+    // Nordmann Feri — adorable potted sentient Christmas tree with expressive eyes & golden star!
+    const y = bobOffset * 0.6;
+    g.fillStyle(0x7c482b, 1);
+    g.fillRoundedRect(-11, -14, 22, 14, 3);
+    g.fillStyle(pal.coat, 1);
+    g.fillTriangle(-20, -12 + y, 0, -56 + y, 20, -12 + y);
+    g.fillTriangle(-15, -30 + y, 0, -68 + y, 15, -30 + y);
+    g.fillStyle(pal.accent, 1);
+    g.fillCircle(0, -70 + y, 5.5);
+    g.fillStyle(0xffffff, 1);
+    g.fillCircle(-5, -34 + y, 3);
+    g.fillCircle(5, -34 + y, 3);
+    g.fillStyle(0x16110e, 1);
+    g.fillCircle(-5, -34 + y, 1.5);
+    g.fillCircle(5, -34 + y, 1.5);
+    return;
+  }
+
   // Human storybook hero sprite
   const y = bobOffset;
+  if (pal.hasHalo) {
+    // Subtle glowing angel wings & floating golden halo
+    g.fillStyle(0xffffff, 0.72);
+    g.fillEllipse(-17, -30 + y, 16, 22);
+    g.fillEllipse(17, -30 + y, 16, 22);
+    g.lineStyle(3, 0xffd449, 0.95);
+    g.strokeEllipse(0, -73 + y, 22, 7);
+  }
   // Boots
   g.fillStyle(0x2b1e17, 1);
   g.fillRoundedRect(-11, -8, 9, 8, 3);
@@ -442,15 +469,18 @@ export function drawHeroSprite(
   g.fillCircle(8, -48 + y, 2.5);
 
   // Hero-specific held prop!
-  if (heroId === 'hero_01_christmas_manager') {
+  if (heroId === 'hero_01_christmas_manager' || heroId === 'hero_05_angel_intern') {
     g.fillStyle(0xd9a05b, 1);
-    g.fillRoundedRect(13, -34 + y, 10, 14, 2); // Clipboard
-  } else if (heroId === 'hero_02_exhausted_parent') {
+    g.fillRoundedRect(13, -34 + y, 10, 14, 2);
+  } else if (heroId === 'hero_02_exhausted_parent' || heroId === 'hero_10_broke_student') {
     g.fillStyle(0xfff4e0, 1);
-    g.fillRoundedRect(13, -32 + y, 9, 10, 2); // Steaming coffee mug
-  } else if (heroId === 'hero_03_single_person') {
-    g.fillStyle(0xf5d27a, 1);
-    g.fillCircle(17, -30 + y, 5); // Pub coaster / glass charm
+    g.fillRoundedRect(13, -32 + y, 9, 10, 2);
+  } else if (heroId === 'hero_11_led_neighbor' || heroId === 'true_ending_nye_blackout') {
+    g.fillStyle(0xffd449, 0.95);
+    g.fillCircle(17, -34 + y, 6);
+  } else {
+    g.fillStyle(pal.accent, 1);
+    g.fillCircle(17, -30 + y, 4.5);
   }
 }
 

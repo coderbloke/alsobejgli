@@ -707,7 +707,12 @@ export class GameUI {
 
         <div class="setting-group">
           <strong>⚡ ${this.ui('trueEndingTitle')}</strong>
-          <span class="inv-hint">${this.ui('trueEndingHint')} (${Object.keys(save.meta.completedEndings).length}/14)</span>
+          <span class="inv-hint">${this.ui('trueEndingHint')} (${HERO_ROSTER.filter((h) => (save.meta.completedEndings[h.id]?.length ?? 0) > 0).length}/14)</span>
+          ${
+            save.meta.trueEndingUnlocked
+              ? `<div><button class="btn gold" data-start-hero="true_ending_nye_blackout">🎆 ${this.ui('playHero')}</button></div>`
+              : ''
+          }
         </div>
       </div>
     `;
